@@ -402,6 +402,7 @@ function fb(){var a=document.createElement("textarea");a.value=u;a.style.positio
    relatorio, meditacao, guia, calendario, encontro
    ============================================================ */
 var NAVEGACAO = {
+  mostrarProxima: false,                        // true = mostra o aviso "Sua próxima etapa é" no topo
   sanfona: false,                               // true = etapas recolhidas (ativar na próxima etapa)
   proxima: "material",
   abertasAoEntrar: ["material"]   // etapas que já começam abertas
@@ -468,6 +469,7 @@ var NAVEGACAO = {
     meditacao: "Meditação: <em>O reencontro com a minha essência</em>", guia: "Meu guia para a vivência",
     calendario: "Calendário da jornada", encontro: "Encontro de integração"
   };
+  if (NAVEGACAO.mostrarProxima === false) { var px = document.getElementById("proxima"); if (px) px.style.display = "none"; }
   var p = NAVEGACAO.proxima;
   document.getElementById("prox-titulo").innerHTML = nomes[p] || "";
   document.getElementById("prox-btn").setAttribute("href", "#" + p);
