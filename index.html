@@ -402,6 +402,7 @@ function fb(){var a=document.createElement("textarea");a.value=u;a.style.positio
    relatorio, meditacao, guia, calendario, encontro
    ============================================================ */
 var NAVEGACAO = {
+  sanfona: false,                               // true = etapas recolhidas (ativar na próxima etapa)
   proxima: "material",
   abertasAoEntrar: ["material"]   // etapas que já começam abertas
 };
@@ -415,6 +416,7 @@ var NAVEGACAO = {
 
   var mapa = {};
   function montar(box, alvo, cabecalho) {
+    if (NAVEGACAO.sanfona === false) return function () {};
     var head = document.createElement("div");
     head.className = "acc-head"; head.setAttribute("role", "button"); head.tabIndex = 0;
     cabecalho.forEach(function (sel) { var e = alvo.querySelector(sel); if (e) head.appendChild(e); });
